@@ -142,3 +142,12 @@ export const studioStills: Work[] = [
   { title: "Behind the Lens", category: "photography", href: null, poster: "/studio/studio-lighting.jpg", src: null },
   { title: "In the Frame", category: "photography", href: null, poster: "/studio/viewfinder.jpg", src: null },
 ];
+
+/** The video id from a YouTube link (youtu.be/ID, watch?v=ID, shorts/ID, embed/ID), else null. */
+export function youtubeIdFrom(href: string | null): string | null {
+  if (!href) return null;
+  const m = href.match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/
+  );
+  return m ? m[1] : null;
+}
