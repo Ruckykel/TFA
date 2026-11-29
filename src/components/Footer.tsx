@@ -73,7 +73,7 @@ export function Footer() {
         </>
       ),
     },
-    { heading: "Services", tone: "text-accent", body: linkList(footer.services) },
+    { heading: "Work", tone: "text-accent", body: linkList(footer.services) },
     { heading: "Studio", tone: "text-custard", body: linkList(footer.studio) },
     {
       heading: "Reach Us",

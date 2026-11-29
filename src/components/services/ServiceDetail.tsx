@@ -5,7 +5,17 @@ import { ContactButton } from "../ContactButton";
 import { CtaEmail } from "../CtaEmail";
 import { WorkTile } from "../WorkTile";
 import { serviceDetails, type ServiceSlug } from "../../data/copy";
-import { works } from "../../data/works";
+import { works, type Category } from "../../data/works";
+import { ShortsGrid } from "../ShortsGrid";
+
+/** Section headings when a page shows more than one category. */
+const sectionTitle: Record<Category, string> = {
+  film: "Films",
+  shorts: "Shorts",
+  photography: "Photography",
+  design: "Design",
+  strategy: "Creative Strategy",
+};
 
 /**
  * Shared template for the four service pages. Per the client meeting: a
@@ -17,7 +27,11 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
   const service = serviceDetails.find((s) => s.slug === slug);
   if (!service) return null;
 
-  const projects = works.filter((w) => service.categories.includes(w.category));
+  // One group per category, in the order the service lists them, so Film
+  // and Shorts sit apart on the Film & Video page.
+  const groups = service.categories
+    .map((category) => ({ category, items: works.filter((w) => w.category === category) }))
+    .filter((g) => g.items.length > 0);
   const others = serviceDetails.filter((s) => s.slug !== slug);
 
   return (
@@ -45,50 +59,52 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
         </div>
       </section>
 
-      {/* The essentials: one line and what's covered */}
-      <section className="py-10 md:py-12">
-        <div className="container-wide grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-12">
-          <p className="text-base leading-relaxed text-muted md:col-span-6 md:text-lg">
+      {/* One line — the cover carries the rest */}
+      <section className="py-8 md:py-10">
+        <div className="container-wide">
+          <p className="max-w-2xl text-base leading-relaxed text-muted md:text-lg">
             {service.intro}
           </p>
-          <ul className="flex flex-wrap content-start gap-2 md:col-span-6">
-            {service.includes.map((item) => (
-              <li
-                key={item}
-                className="border border-border px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-text"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      {/* The work */}
-      <section className="border-t border-border py-10 md:py-14" aria-labelledby="service-work">
-        <div className="container-wide">
-          <div className="flex items-baseline justify-between gap-6">
-            <h2 id="service-work" className="headline flex items-center gap-3 text-2xl md:text-3xl">
-              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-accent" />
-              The Work
-            </h2>
-            <span className="text-xs tabular-nums text-muted">
-              {projects.length} {projects.length === 1 ? "project" : "projects"}
-            </span>
-          </div>
+      {/* The work, one section per category; shorts play on the page */}
+      {groups.map(({ category, items }) => (
+        <section
+          key={category}
+          className="border-t border-border py-10 md:py-14"
+          aria-labelledby={`work-${category}`}
+        >
+          <div className="container-wide">
+            <div className="flex items-baseline justify-between gap-6">
+              <h2 id={`work-${category}`} className="headline flex items-center gap-3 text-2xl md:text-3xl">
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-accent" />
+                {groups.length > 1 ? sectionTitle[category] : "The Work"}
+              </h2>
+              <span className="text-xs tabular-nums text-muted">
+                {items.length} {items.length === 1 ? "project" : "projects"}
+              </span>
+            </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-3 md:gap-4">
-            {projects.map((work, i) => (
-              <WorkTile
-                key={`${work.category}-${work.title}-${i}`}
-                work={work}
-                aspect="aspect-[4/3]"
-                sizes="(max-width: 768px) 50vw, 33vw"
-              />
-            ))}
+            <div className="mt-6 md:mt-8">
+              {category === "shorts" ? (
+                <ShortsGrid shorts={items} />
+              ) : (
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+                  {items.map((work, i) => (
+                    <WorkTile
+                      key={`${work.category}-${work.title}-${i}`}
+                      work={work}
+                      aspect="aspect-[4/3]"
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
       {/* Other services, as covers */}
       <section className="border-t border-border py-10 md:py-14" aria-labelledby="other-services">
@@ -99,7 +115,7 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {others.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="group block">
+                <Link href={`/work/${s.slug}`} className="group block">
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-2 border-black bg-elevated">
                     <Image
                       src={s.image.src}

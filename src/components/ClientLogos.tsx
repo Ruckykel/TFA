@@ -40,7 +40,7 @@ export function ClientLogos({
           <li
             key={c.name}
             className={`flex h-24 w-1/3 items-center justify-center px-3 sm:w-1/4 md:h-28 ${
-              narrow ? "" : "lg:w-1/5"
+              narrow ? "" : "lg:w-1/6"
             }`}
           >
             <Image

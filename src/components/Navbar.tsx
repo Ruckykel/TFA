@@ -9,9 +9,8 @@ import { LiveLink } from "./LiveLink";
 /** Page list per the client reference. Gated routes stay visible but inert. */
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Work", href: "/portfolio" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];
 

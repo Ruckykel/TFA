@@ -24,6 +24,14 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // PoweredBy header removal (minor security/perf)
   poweredByHeader: false,
+  // Services and the old catalogue were merged into /work; keep old links alive.
+  async redirects() {
+    return [
+      { source: "/services", destination: "/work", permanent: true },
+      { source: "/services/:slug", destination: "/work/:slug", permanent: true },
+      { source: "/portfolio", destination: "/work", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

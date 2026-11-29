@@ -35,7 +35,7 @@ export default function ServicesPage() {
           <ul className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2">
             {serviceDetails.map((s, i) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="group block">
+                <Link href={`/work/${s.slug}`} className="group block">
                   <div className="relative aspect-[4/3] w-full overflow-hidden border-2 border-black bg-elevated">
                     <Image
                       src={s.image.src}

@@ -4,7 +4,6 @@ import Image from "next/image";
 import { about, collective, serviceDetails } from "../../data/copy";
 import { ContactButton } from "../../components/ContactButton";
 import { CtaEmail } from "../../components/CtaEmail";
-import { ClientLogos } from "../../components/ClientLogos";
 
 export const metadata: Metadata = {
   title: "Who We Are | TFA Studios",
@@ -55,7 +54,7 @@ function Section({
 }
 
 export default function AboutPage() {
-  const { punchline, story, services, clients } = about;
+  const { punchline, story, services } = about;
 
   return (
     <main>
@@ -163,7 +162,7 @@ export default function AboutPage() {
           {serviceDetails.map((s, i) => (
             <li key={s.slug}>
               <Link
-                href={`/services/${s.slug}`}
+                href={`/work/${s.slug}`}
                 className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-border py-4 first:border-t md:gap-6"
               >
                 <div className="relative h-16 w-24 shrink-0 overflow-hidden border-2 border-black bg-elevated md:h-20 md:w-32">
@@ -198,12 +197,7 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      {/* 03 — Our Clients */}
-      <Section number={clients.number} label={clients.label}>
-        <ClientLogos narrow className="-mx-3" />
-      </Section>
-
-      {/* 04 — Our Collective: heading in the shell, photographs run full-bleed */}
+      {/* 03 — Our Collective: heading in the shell, photographs run full-bleed */}
       <Section
         number={about.collective.number}
         label={about.collective.label}

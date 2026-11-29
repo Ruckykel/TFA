@@ -23,6 +23,11 @@ export type Work = {
   poster: string | null;
   /** Silent looping clip. */
   src: string | null;
+  /**
+   * Shorts only: what plays on the page. Either a YouTube (Shorts) video id,
+   * or a vertical video file dropped in /public/works/shorts.
+   */
+  play?: { youtubeId?: string; file?: string };
 };
 
 export const categoryLabels: Record<Category, string> = {
@@ -87,10 +92,8 @@ export const works: Work[] = [
   { title: "Greatest Gbogbo", category: "film", href: null, poster: null, src: null },
   { title: "ISO Welcome Video", category: "film", href: null, poster: null, src: null },
   { title: "HerVest Cliq", category: "film", href: null, poster: null, src: null },
-  { title: "Dr Lena Hooding Ceremony", category: "film", href: null, poster: null, src: null },
   { title: "SUN Project", category: "film", href: null, poster: null, src: null },
   { title: "Investigators", category: "film", href: null, poster: null, src: null },
-  { title: "Glowstick", category: "film", href: null, poster: null, src: null },
 
   // ---- SHORTS ----
   { title: "The Root I Carry", category: "shorts", href: null, poster: null, src: null },

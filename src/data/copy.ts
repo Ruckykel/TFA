@@ -31,7 +31,7 @@ export const home = {
     title: "Recent Projects",
     intro:
       "From documentary films to brand campaigns, every frame is built with intention.",
-    cta: { label: "Explore Our Work", href: "/portfolio" },
+    cta: { label: "Explore Our Work", href: "/work" },
   },
 
   /**
@@ -69,29 +69,29 @@ export const home = {
       {
         title: "Film & Video Production",
         desc: "Commercials, documentaries, brand films, and cinematic content, scripted, shot, and edited end-to-end.",
-        href: "/services/video-film",
+        href: "/work/video-film",
         color: "accent",
       },
       {
         title: "Photography",
         desc: "Editorial, portrait, and product photography that elevates how your brand is seen.",
-        href: "/services/photography",
+        href: "/work/photography",
         color: "custard",
       },
       {
         title: "Design",
         desc: "Visual identities and creative assets built to be remembered.",
-        href: "/services/design",
+        href: "/work/design",
         color: "mauve",
       },
       {
         title: "Creative Direction & Marketing",
         desc: "Strategy and execution for campaigns that connect, from concept to campaign.",
-        href: "/services/creative-direction",
+        href: "/work/creative-direction",
         color: "cream",
       },
     ],
-    cta: { label: "See All Services", href: "/services" },
+    cta: { label: "See All Work", href: "/work" },
   },
 
   cta: {
@@ -124,7 +124,7 @@ export const homeVariants = {
 };
 
 /**
- * About page. Story, What We Do, Clients, Collective: one shell throughout so
+ * About page. Story, What We Do, Collective: one shell throughout so
  * the sections read as a single flow.
  */
 export const about = {
@@ -175,12 +175,8 @@ export const about = {
     number: "02",
     label: "What We Do",
   },
-  clients: {
-    number: "03",
-    label: "Our Clients",
-  },
   collective: {
-    number: "04",
+    number: "03",
     label: "Our Collective",
     /** DRAFTED — the deck asks for "more personality-driven" but gives no wording. */
     title: "Explorers, Storytellers, and Builders.",
@@ -198,14 +194,14 @@ export const portfolio = {
 export const footer = {
   tagline: "Connecting Hearts and Minds",
   services: [
-    { label: "Video & Film", href: "/services/video-film" },
-    { label: "Photography", href: "/services/photography" },
-    { label: "Design", href: "/services/design" },
-    { label: "Creative Direction & Marketing", href: "/services/creative-direction" },
+    { label: "Video & Film", href: "/work/video-film" },
+    { label: "Photography", href: "/work/photography" },
+    { label: "Design", href: "/work/design" },
+    { label: "Creative Direction & Marketing", href: "/work/creative-direction" },
   ],
   studio: [
     { label: "About", href: "/about" },
-    { label: "Portfolio", href: "/portfolio" },
+    { label: "Contact", href: "/contact" },
     { label: "Careers", href: "/contact" },
   ],
   social: [
@@ -265,26 +261,25 @@ export type ServiceDetail = {
   /** Page headline. */
   headline: string;
   intro: string;
-  /** What the engagement covers, shown as short tags. */
-  includes: string[];
   /** Cover image: the services card and the detail page hero. */
   image: Photo;
   /** Catalogue categories whose projects this page shows. */
   categories: Category[];
 };
 
+/** The Work page: the four disciplines, projects, and client logos. */
 export const servicesPage = {
-  eyebrow: "Services",
+  eyebrow: "Work",
   /**
    * PLACEHOLDER — the client will send a new one-liner for this header
    * (meeting minutes). Swap it here when it arrives.
    */
-  title: "From documentary films to brand campaigns, every frame is built with intention.",
+  title: "Every frame is built with intention.",
   intro:
     "Four disciplines, one studio. We take an idea from the first conversation to the finished piece, and we do it under one roof, so nothing gets lost in the hand-off.",
-  /** Was "Recent Projects" — renamed per the client meeting. */
+  /** Was "Recent Projects", then "Selected Projects" — client asked for just "Projects". */
   selected: {
-    title: "Selected Projects",
+    title: "Projects",
     intro: "A few pieces we are proud of, across every discipline.",
   },
   clients: { title: "Trusted By" },
@@ -298,15 +293,7 @@ export const serviceDetails: ServiceDetail[] = [
     title: "Film & Video Production",
     headline: "From the First Word of a Script to the Final Colour Grade.",
     intro:
-      "Commercials, documentaries, brand films, and cinematic content, scripted, shot, and edited end-to-end. We build work that earns attention and holds it.",
-    includes: [
-      "Commercials & brand films",
-      "Documentary & narrative",
-      "Social and short-form content",
-      "Event and live coverage",
-      "Scripting & storyboarding",
-      "Colour grading, sound & post",
-    ],
+      "Scripted, shot, and edited end-to-end. We build work that earns attention and holds it.",
   },
   {
     slug: "photography",
@@ -315,15 +302,7 @@ export const serviceDetails: ServiceDetail[] = [
     title: "Photography",
     headline: "Still Images That Carry Weight.",
     intro:
-      "Editorial, portrait, and product photography that elevates how your brand is seen. Every frame considered, every shot intentional.",
-    includes: [
-      "Editorial & campaign shoots",
-      "Portraits & headshots",
-      "Product & commercial stills",
-      "Event and documentary coverage",
-      "Art direction & styling",
-      "Retouching & delivery",
-    ],
+      "Photography that elevates how your brand is seen. Every frame considered, every shot intentional.",
   },
   {
     slug: "design",
@@ -333,14 +312,6 @@ export const serviceDetails: ServiceDetail[] = [
     headline: "Visual Language That Gives Your Brand a Face Worth Remembering.",
     intro:
       "Visual identities and creative assets built to be remembered, with systems that hold together everywhere your brand shows up.",
-    includes: [
-      "Brand identity & logo systems",
-      "Type, colour & art direction",
-      "Campaign and social assets",
-      "Motion graphics & titles",
-      "Print & editorial layout",
-      "Brand guidelines",
-    ],
   },
   {
     slug: "creative-direction",
@@ -350,14 +321,6 @@ export const serviceDetails: ServiceDetail[] = [
     headline: "We Shape How Your Story Reaches the World.",
     intro:
       "Strategy and execution for campaigns that connect, from concept to campaign, and we make sure it lands.",
-    includes: [
-      "Creative strategy & concept",
-      "Campaign planning",
-      "Art direction across media",
-      "Content strategy & calendars",
-      "Social & influencer campaigns",
-      "Measurement & reporting",
-    ],
   },
 ];
 
@@ -385,8 +348,8 @@ export const contactPage = {
 };
 
 /**
- * Client logos, in the deck's order. Backgrounds were removed from the
- * supplied files (public/brandlogos) into public/clients; width and height
+ * Client logos. Sources are in public/brandlogos; the cleaned, transparent
+ * versions in public/clients are what the site serves; width and height
  * are the trimmed PNG's pixel size, used to size each mark optically so a
  * wide wordmark and a square badge read at the same visual weight.
  */
@@ -394,16 +357,15 @@ export type Client = { name: string; logo: string; width: number; height: number
 
 export const clients: Client[] = [
   { name: "Google", logo: "/clients/google.png", width: 535, height: 177 },
-  { name: "DelYork", logo: "/clients/delyork.png", width: 502, height: 503 },
+  { name: "Del-York Creative Academy", logo: "/clients/del-york-creative-academy.png", width: 544, height: 421 },
   { name: "NFL", logo: "/clients/nfl.png", width: 465, height: 640 },
-  { name: "Africa Finance Corporation", logo: "/clients/afc.png", width: 487, height: 135 },
+  { name: "Africa Finance Corporation", logo: "/clients/africa-finance-corporation.png", width: 800, height: 205 },
   { name: "SEDC", logo: "/clients/sedc.png", width: 474, height: 229 },
-  { name: "Wetalksound", logo: "/clients/wetalksound.png", width: 504, height: 152 },
+  { name: "Wetalksound", logo: "/clients/wetalksound-wordmark.png", width: 800, height: 94 },
   { name: "France in Nigeria", logo: "/clients/france-in-nigeria.png", width: 247, height: 260 },
-  { name: "Yahshud", logo: "/clients/yahshud.png", width: 156, height: 66 },
-  { name: "Hatricks by Tolani", logo: "/clients/hatricks-by-tolani.png", width: 87, height: 91 },
-  { name: "Dashme Foundation", logo: "/clients/dashme-foundation.png", width: 127, height: 162 },
-  { name: "Chance by Drawmax", logo: "/clients/chance-by-drawmax.png", width: 225, height: 225 },
-  { name: "Aproko Doctor Global", logo: "/clients/aproko-doctor-global.png", width: 196, height: 70 },
+  { name: "Yahshud", logo: "/clients/yahshud-logo.png", width: 665, height: 280 },
+  { name: "Eko Open", logo: "/clients/eko-open.png", width: 800, height: 221 },
+  { name: "Chance by Drawmax", logo: "/clients/chance-by-drawmax-wordmark.png", width: 800, height: 209 },
+  { name: "Aproko Doctor Global", logo: "/clients/aproko-doctor-global-logo.png", width: 800, height: 282 },
   { name: "HerVest", logo: "/clients/hervest.png", width: 500, height: 192 },
 ];
