@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     // Next.js will auto-convert to these formats when the browser supports them
     formats: ["image/avif", "image/webp"],
     // Optimized device width breakpoints for responsive images
-    deviceSizes: [640, 750, 828, 1080, 1200],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     // Smaller image widths for the `sizes` prop
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     // Reduce quality slightly for faster loads (default is 75)

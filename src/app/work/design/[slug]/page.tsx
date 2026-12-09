@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import { ProjectPage, projectMetadata, projectParams } from "../../../../components/projects/ProjectPage";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projectParams("design");
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return projectMetadata("design", (await params).slug);
+}
+
+export default async function Page({ params }: Props) {
+  return <ProjectPage service="design" slug={(await params).slug} />;
+}

@@ -1,8 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ContactButton } from "../ContactButton";
-import { CtaEmail } from "../CtaEmail";
+import { StartProjectCta } from "../StartProjectCta";
 import { WorkTile } from "../WorkTile";
 import { serviceDetails, type ServiceSlug } from "../../data/copy";
 import { works, type Category } from "../../data/works";
@@ -10,11 +9,11 @@ import { ShortsGrid } from "../ShortsGrid";
 
 /** Section headings when a page shows more than one category. */
 const sectionTitle: Record<Category, string> = {
-  film: "Films",
+  film: "Videos",
   shorts: "Shorts",
   photography: "Photography",
   design: "Design",
-  strategy: "Creative Strategy",
+  strategy: "Creative Direction",
 };
 
 /**
@@ -39,14 +38,41 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
       {/* Cover */}
       <section className="px-4 pt-24 md:px-6 md:pt-28">
         <div className="relative h-[62vh] min-h-[420px] w-full overflow-hidden border-2 border-black bg-elevated md:h-[72vh]">
-          <Image
-            src={service.image.src}
-            alt={service.image.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          {service.image.portrait ? (
+            /* Artwork shown whole on the right, over a blurred wash of itself */
+            <>
+              <Image
+                src={service.image.src}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-[center_20%] md:scale-110 md:blur-2xl"
+              />
+              {/* Width follows from the height, so the artwork is never cropped */}
+              <div className="absolute inset-y-10 right-10 hidden md:flex">
+                <div className="relative aspect-[4/5] h-full shadow-elevated">
+                  <Image
+                    src={service.image.src}
+                    alt={service.image.alt}
+                    fill
+                    priority
+                    sizes="40vw"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            </>
+          ) : (
+            <Image
+              src={service.image.src}
+              alt={service.image.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/0" />
           <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
             <p className="text-xs uppercase tracking-[0.3em] text-accent">
@@ -92,12 +118,18 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
               ) : (
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
                   {items.map((work, i) => (
-                    <WorkTile
-                      key={`${work.category}-${work.title}-${i}`}
-                      work={work}
-                      aspect="aspect-[4/3]"
-                      sizes="(max-width: 768px) 50vw, 33vw"
-                    />
+                    <div key={`${work.category}-${work.title}-${i}`}>
+                      <WorkTile
+                        work={work}
+                        /* Video stills are wide; artwork and portraits sit better square */
+                        aspect={category === "film" ? "aspect-[4/3]" : "aspect-square"}
+                        sizes="(max-width: 768px) 50vw, 33vw"
+                      />
+                      <p className="mt-2 text-sm font-medium">{work.title}</p>
+                      {work.blurb && category !== "film" && (
+                        <p className="text-xs text-muted">{work.blurb}</p>
+                      )}
+                    </div>
                   ))}
                 </div>
               )}
@@ -122,7 +154,7 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
                       alt={s.image.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${s.image.portrait ? "object-[center_20%]" : ""}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
                     <span className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 text-sm font-medium text-white">
@@ -139,20 +171,7 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t border-border py-16 md:py-24">
-        <div className="container-wide text-center">
-          <h2 className="headline mx-auto max-w-3xl text-[clamp(2rem,6vw,4.5rem)]">
-            Let&apos;s Make Something Worth Remembering.
-          </h2>
-          <div className="mt-10 flex flex-col items-center justify-center gap-8">
-            <ContactButton className="border-2 border-black bg-accent px-10 py-5 text-xs uppercase tracking-[0.2em] text-black transition-all hover:-translate-y-1 hover:bg-cream">
-              Start a Project
-            </ContactButton>
-            <CtaEmail />
-          </div>
-        </div>
-      </section>
+      <StartProjectCta />
     </main>
   );
 }

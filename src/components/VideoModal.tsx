@@ -3,16 +3,20 @@ import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 
 /**
- * Full-screen player for a YouTube project, with sound and controls, so the
- * visitor watches on the site instead of leaving for YouTube. Closes on the
- * button, a click outside the video, or Escape.
+ * Full-screen player, with sound and controls, so the visitor watches on the
+ * site instead of leaving for YouTube. Plays a YouTube video or a file from
+ * /public. Closes on the button, a click outside the video, or Escape.
  */
 export function VideoModal({
   youtubeId,
+  file,
+  poster,
   title,
   onClose,
 }: {
-  youtubeId: string;
+  youtubeId?: string;
+  file?: string;
+  poster?: string;
   title: string;
   onClose: () => void;
 }) {
@@ -56,13 +60,25 @@ export function VideoModal({
         style={{ width: "min(72rem, 100%, calc(85vh * 16 / 9))" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <iframe
-          className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
-          title={`${title} | TFA Studios`}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
+        {file ? (
+          <video
+            className="absolute inset-0 h-full w-full bg-black"
+            src={file}
+            poster={poster}
+            controls
+            autoPlay
+            playsInline
+            aria-label={title}
+          />
+        ) : (
+          <iframe
+            className="absolute inset-0 h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+            title={`${title} | TFA Studios`}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        )}
       </div>
     </div>,
     document.body

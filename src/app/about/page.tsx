@@ -159,7 +159,7 @@ export default function AboutPage() {
       {/* 02 — What We Do: each row opens that service's work */}
       <Section number={services.number} label={services.label}>
         <ul>
-          {serviceDetails.map((s, i) => (
+          {serviceDetails.map((s) => (
             <li key={s.slug}>
               <Link
                 href={`/work/${s.slug}`}
@@ -176,9 +176,6 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <p className="text-lg transition-colors group-hover:text-accent md:text-xl">
-                    <span className="mr-3 text-xs tabular-nums text-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     {s.title}
                   </p>
                   <p className="mt-1 hidden max-w-lg text-sm leading-relaxed text-muted sm:block">

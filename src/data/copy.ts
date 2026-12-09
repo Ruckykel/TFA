@@ -261,8 +261,11 @@ export type ServiceDetail = {
   /** Page headline. */
   headline: string;
   intro: string;
-  /** Cover image: the services card and the detail page hero. */
-  image: Photo;
+  /**
+   * Cover image: the services card and the detail page hero. A portrait
+   * cover (artwork, a flyer) is shown whole in the hero rather than cropped.
+   */
+  image: Photo & { portrait?: boolean };
   /** Catalogue categories whose projects this page shows. */
   categories: Category[];
 };
@@ -298,7 +301,7 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "photography",
     categories: ["photography"],
-    image: { src: "/studio/photographer.jpg", alt: "Photographer reviewing shots between the seats of a cinema" },
+    image: { src: "/work/covers/photography.webp", alt: "Two guests sharing a moment at HerVest Value Up 2025" },
     title: "Photography",
     headline: "Still Images That Carry Weight.",
     intro:
@@ -307,7 +310,7 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "design",
     categories: ["design"],
-    image: { src: "/studio/design-session.jpg", alt: "Team working through ideas around a laptop" },
+    image: { src: "/work/covers/design.webp", alt: "Chance by DrawMax flyer: ₦100K for one lucky winner", portrait: true },
     title: "Design",
     headline: "Visual Language That Gives Your Brand a Face Worth Remembering.",
     intro:

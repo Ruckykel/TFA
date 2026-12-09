@@ -33,7 +33,7 @@ export default function ServicesPage() {
       <section className="pb-12 md:pb-16" aria-label="Our services">
         <div className="container-wide">
           <ul className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2">
-            {serviceDetails.map((s, i) => (
+            {serviceDetails.map((s) => (
               <li key={s.slug}>
                 <Link href={`/work/${s.slug}`} className="group block">
                   <div className="relative aspect-[4/3] w-full overflow-hidden border-2 border-black bg-elevated">
@@ -42,14 +42,11 @@ export default function ServicesPage() {
                       alt={s.image.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${s.image.portrait ? "object-[center_20%]" : ""}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
                       <h2 className="headline text-2xl text-white md:text-3xl">
-                        <span className="mr-3 text-sm tabular-nums text-accent">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
                         {s.title}
                       </h2>
                       <span

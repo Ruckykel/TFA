@@ -22,6 +22,8 @@ type Props = {
  * - A YouTube project plays a muted, looping preview of itself while the tile
  *   is on screen, and clicking opens the full video, with sound, in a player
  *   on the site instead of sending the visitor to YouTube.
+ * - A video file (`play.file`) shows its still and opens in the same player.
+ * - A project page link opens the project.
  * - Otherwise the still, or a typographic placeholder if there's no media.
  *
  * Previews only run while the tile is in view (and never under reduced
@@ -43,6 +45,10 @@ export function WorkTile({
   const readyTimer = useRef<number | undefined>(undefined);
 
   const ytId = work.src ? null : youtubeIdFrom(work.href);
+  /** A video file that opens in the on-site player. */
+  const file = work.category === "film" ? work.play?.file : undefined;
+  const playable = Boolean(ytId || file);
+  const internal = work.href?.startsWith("/") ?? false;
 
   useEffect(() => {
     const el = frameRef.current;
@@ -152,7 +158,7 @@ export function WorkTile({
               </p>
               <p className="mt-1 text-sm font-medium text-white">{work.title}</p>
             </div>
-            {ytId && (
+            {playable && (
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-black">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
@@ -167,7 +173,7 @@ export function WorkTile({
 
   const shell = `group block w-full text-left ${fill ? "h-full" : ""} ${className}`;
 
-  if (ytId) {
+  if (playable) {
     return (
       <>
         <button
@@ -180,7 +186,9 @@ export function WorkTile({
         </button>
         {playerOpen && (
           <VideoModal
-            youtubeId={ytId}
+            youtubeId={ytId ?? undefined}
+            file={file}
+            poster={work.poster ?? undefined}
             title={work.title}
             onClose={() => setPlayerOpen(false)}
           />
@@ -193,11 +201,11 @@ export function WorkTile({
     return <div className={shell}>{media}</div>;
   }
 
+  /* Project pages open in place; outside links in a new tab. */
   return (
     <Link
       href={work.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
       className={shell}
       aria-label={`${work.title}, ${categoryLabels[work.category]}`}
     >
