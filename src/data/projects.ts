@@ -59,6 +59,11 @@ export type Project = {
   takeaway?: string;
   /** Roles or services shown as chips at the foot of the page. */
   roles?: string[];
+  /**
+   * Videos hosted elsewhere that can't play on the site (Behance offers no
+   * embed for a single video). Shown as tiles that open the video in a new tab.
+   */
+  videoLinks?: { title: string; href: string; poster: string }[];
   /** Another page about the same client, e.g. the design side of a campaign. */
   related?: { label: string; href: string };
 };
@@ -119,6 +124,28 @@ const chanceDesign: Project = {
       chanceImg("blue-winner", "Winner announcement flyer"),
       img("/work/covers/design.webp", "₦100K giveaway flyer for one lucky winner"),
     ],
+  ],
+  videoLinks: [
+    {
+      title: "Spotify x Shareify",
+      href: "https://www.behance.net/gallery/186638575/SPOTIFY-X-SHAREIFY/modules/1055277171",
+      poster: "/work/projects/chance/we-are-live.webp",
+    },
+    {
+      title: "Spotify x Shareify",
+      href: "https://www.behance.net/gallery/186638575/SPOTIFY-X-SHAREIFY/modules/1055285007",
+      poster: "/work/projects/chance/tag-n-win-3.webp",
+    },
+    {
+      title: "Hilda Baci Guinness World Record Cook-a-thon",
+      href: "https://www.behance.net/gallery/170996349/THE-HILDA-BACI-GUINNESS-WORLD-RECORD-COOK-A-THON/modules/964909285",
+      poster: "/work/projects/chance/countdown-2.webp",
+    },
+    {
+      title: "Hilda Baci Guinness World Record Cook-a-thon",
+      href: "https://www.behance.net/gallery/170996349/THE-HILDA-BACI-GUINNESS-WORLD-RECORD-COOK-A-THON/modules/964909293",
+      poster: "/work/projects/chance/blue-winner.webp",
+    },
   ],
   related: {
     label: "See the launch campaign and its results",

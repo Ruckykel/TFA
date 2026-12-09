@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectGallery } from "./ProjectGallery";
@@ -142,6 +143,55 @@ export function ProjectPage({ service, slug }: { service: Service; slug: string 
       <section className="px-2 pb-10 md:px-4 md:pb-14" aria-label={`${project.title}: the work`}>
         <ProjectGallery rows={project.gallery} title={project.title} />
       </section>
+
+      {/* Videos hosted on Behance: they open there, as Behance can't embed them */}
+      {project.videoLinks && (
+        <section className="pb-12 md:pb-16" aria-labelledby="video-links">
+          <div className="container-wide">
+            <h2 id="video-links" className="headline flex items-center gap-3 text-xl md:text-2xl">
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-accent" />
+              Motion Design
+            </h2>
+            <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+              {project.videoLinks.map((v) => (
+                <li key={v.href}>
+                  <a
+                    href={v.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block"
+                    aria-label={`Watch ${v.title} on Behance (opens in a new tab)`}
+                  >
+                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-elevated">
+                      <Image
+                        src={v.poster}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/45" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-black transition-transform duration-300 group-hover:scale-110"
+                      >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm font-medium leading-snug">{v.title}</p>
+                    <p className="mt-1 flex items-center gap-2 text-[10px] uppercase text-muted tracking-[0.2em] transition-colors group-hover:text-accent">
+                      Watch on Behance
+                      <span aria-hidden="true">↗</span>
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Closing line, roles, and the other side of the same client */}
       {(project.takeaway || project.roles || project.related) && (
