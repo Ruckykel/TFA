@@ -102,15 +102,10 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           aria-labelledby={`work-${category}`}
         >
           <div className="container-wide">
-            <div className="flex items-baseline justify-between gap-6">
-              <h2 id={`work-${category}`} className="headline flex items-center gap-3 text-2xl md:text-3xl">
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-accent" />
-                {groups.length > 1 ? sectionTitle[category] : "The Work"}
-              </h2>
-              <span className="text-xs tabular-nums text-muted">
-                {items.length} {items.length === 1 ? "project" : "projects"}
-              </span>
-            </div>
+            <h2 id={`work-${category}`} className="headline flex items-center gap-3 text-2xl md:text-3xl">
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-accent" />
+              {groups.length > 1 ? sectionTitle[category] : "The Work"}
+            </h2>
 
             <div className="mt-6 md:mt-8">
               {category === "shorts" ? (
@@ -121,8 +116,9 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
                     <div key={`${work.category}-${work.title}-${i}`}>
                       <WorkTile
                         work={work}
-                        /* Video stills are wide; artwork and portraits sit better square */
-                        aspect={category === "film" ? "aspect-[4/3]" : "aspect-square"}
+                        /* Videos in their own 16:9 shape so nothing is cut off;
+                           artwork and portraits sit better square */
+                        aspect={category === "film" ? "aspect-video" : "aspect-square"}
                         sizes="(max-width: 768px) 50vw, 33vw"
                       />
                       <p className="mt-2 text-sm font-medium">{work.title}</p>

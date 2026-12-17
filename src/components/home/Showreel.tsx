@@ -1,5 +1,7 @@
+"use client";
 import React from "react";
 import { home } from "../../data/copy";
+import { NO_CAPTIONS, useNoCaptions } from "../YouTubePreview";
 
 /**
  * Showreel, directly under the hero. No heading — the reel speaks for itself.
@@ -16,6 +18,7 @@ import { home } from "../../data/copy";
  */
 export function Showreel() {
   const { title, file, youtubeId, poster } = home.showreel;
+  const [frame, hideCaptions] = useNoCaptions();
 
   const cover =
     "absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2";
@@ -40,10 +43,12 @@ export function Showreel() {
           />
         ) : (
           <iframe
+            ref={frame}
+            onLoad={hideCaptions}
             className={cover}
             /* `playlist` repeats the same id — YouTube needs it to loop a
                single video. `mute=1` is what makes autoplay stick. */
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&rel=0&modestbranding=1&controls=0`}
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&rel=0&modestbranding=1&controls=0&${NO_CAPTIONS}`}
             title={`${title} | TFA Studios`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"

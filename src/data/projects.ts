@@ -25,6 +25,17 @@ export type Media =
       sound?: boolean;
     }
   | {
+      /**
+       * A pause in the sequence: a line of text set alone, centred on its
+       * own panel, between two runs of pictures.
+       */
+      kind: "text";
+      text: string;
+      alt: string;
+      w: number;
+      h: number;
+    }
+  | {
       /** A YouTube video: the still shows first, the player loads on click. */
       kind: "youtube";
       id: string;
@@ -59,11 +70,6 @@ export type Project = {
   takeaway?: string;
   /** Roles or services shown as chips at the foot of the page. */
   roles?: string[];
-  /**
-   * Videos hosted elsewhere that can't play on the site (Behance offers no
-   * embed for a single video). Shown as tiles that open the video in a new tab.
-   */
-  videoLinks?: { title: string; href: string; poster: string }[];
   /** Another page about the same client, e.g. the design side of a campaign. */
   related?: { label: string; href: string };
 };
@@ -101,7 +107,7 @@ const chanceDesign: Project = {
   service: "design",
   title: "Chance by DrawMax",
   kicker: "Visual Identity & Campaign Design",
-  cover: "/work/projects/chance/we-are-live.webp",
+  cover: "/work/projects/chance/cover.webp",
   intro: [
     "Chance by DrawMax is a lottery and gaming brand that gives users the chance to take part in draws and win exciting rewards.",
     "We built a visual identity that moves away from the usual betting and gaming look. Instead, we took a clean, playful, illustration-led approach to make the brand feel approachable, engaging and memorable. Illustration became central to the brand: it gave Chance a recognisable personality and set it apart from others offering similar services.",
@@ -113,6 +119,7 @@ const chanceDesign: Project = {
     { label: "Duration", value: "3 Months" },
   ],
   gallery: [
+    [chanceImg("cover", "Chance by DrawMax campaign visual: a man smiling at his phone beside the chancebydrawmax.com badge")],
     [
       chanceImg("we-are-live", "“We are live!” launch flyer with an illustrated paper plane"),
       chanceImg("tag-n-win-3", "Tag & Win campaign flyer, ten lucky winners"),
@@ -124,28 +131,6 @@ const chanceDesign: Project = {
       chanceImg("blue-winner", "Winner announcement flyer"),
       img("/work/covers/design.webp", "₦100K giveaway flyer for one lucky winner"),
     ],
-  ],
-  videoLinks: [
-    {
-      title: "Spotify x Shareify",
-      href: "https://www.behance.net/gallery/186638575/SPOTIFY-X-SHAREIFY/modules/1055277171",
-      poster: "/work/projects/chance/we-are-live.webp",
-    },
-    {
-      title: "Spotify x Shareify",
-      href: "https://www.behance.net/gallery/186638575/SPOTIFY-X-SHAREIFY/modules/1055285007",
-      poster: "/work/projects/chance/tag-n-win-3.webp",
-    },
-    {
-      title: "Hilda Baci Guinness World Record Cook-a-thon",
-      href: "https://www.behance.net/gallery/170996349/THE-HILDA-BACI-GUINNESS-WORLD-RECORD-COOK-A-THON/modules/964909285",
-      poster: "/work/projects/chance/countdown-2.webp",
-    },
-    {
-      title: "Hilda Baci Guinness World Record Cook-a-thon",
-      href: "https://www.behance.net/gallery/170996349/THE-HILDA-BACI-GUINNESS-WORLD-RECORD-COOK-A-THON/modules/964909293",
-      poster: "/work/projects/chance/blue-winner.webp",
-    },
   ],
   related: {
     label: "See the launch campaign and its results",
@@ -228,6 +213,78 @@ const jamzDesign: Project = {
   ],
 };
 
+const liyaPage = p("projects/liya");
+const rugerPage = p("projects/ruger");
+const nj = p("projects/naijournal");
+
+const liyaEpk: Project = {
+  slug: "liya-epk-2026",
+  service: "design",
+  title: "Liya",
+  kicker: "Electronic Press Kit 2026",
+  cover: "/work/projects/liya/p01.webp",
+  intro: [
+    "Liya is a Nigerian Afro-fusion singer and songwriter celebrated for her soulful vocals, emotional honesty and distinct artistic presence.",
+    "We designed a 2026 Electronic Press Kit that balances soft, atmospheric aesthetics with clean editorial structure, pairing monochrome portrait overlays, muted blush tones and bold typography to reflect her sonic evolution. The deck organises her biography, career milestones and press assets into a polished, scannable presentation built for media, booking agents and international industry partners.",
+  ],
+  facts: [
+    { label: "Client", value: "Liya" },
+    { label: "Project", value: "Electronic Press Kit 2026" },
+    { label: "Services", value: "Editorial Design, Brand Presentation, Graphic Design" },
+  ],
+  gallery: [
+    [liyaPage("p01", "EPK cover"), liyaPage("p02", "Biography"), liyaPage("p03", "Discography")],
+    [liyaPage("p04", "Don’t Hold Me Back EP and tracklist"), liyaPage("p05", "Singles and releases"), liyaPage("p06", "Notable songs and collaborations")],
+    [liyaPage("p09", "10,000,000 total streams"), liyaPage("p10", "6,000,000 milestone"), liyaPage("p11", "500,000+ followers across social platforms")],
+    [liyaPage("p07", "Key features and media coverage"), liyaPage("p08", "Extended achievements"), liyaPage("p12", "Collaborators and upcoming projects")],
+  ],
+};
+
+const rugerEpk: Project = {
+  slug: "ruger-epk",
+  service: "design",
+  title: "Ruger",
+  kicker: "Electronic Press Kit",
+  cover: "/work/projects/ruger/p01.webp",
+  intro: [
+    "Ruger is a chart-topping Nigerian Afrobeats and dancehall artist known for his bold sound and unmistakable visual identity.",
+    "We designed an Electronic Press Kit that captures his signature swagger, translating his music, career milestones and press assets into a cohesive, high-impact digital presentation. Clean editorial layouts, striking typography and structured storytelling give media outlets, booking agents and industry partners easy access to his brand story.",
+  ],
+  facts: [
+    { label: "Client", value: "Ruger" },
+    { label: "Project", value: "Electronic Press Kit" },
+    { label: "Services", value: "Editorial Design, Brand Presentation, Graphic Design" },
+  ],
+  gallery: [
+    [rugerPage("p01", "EPK cover"), rugerPage("p02", "Biography"), rugerPage("p03", "Discography")],
+    [rugerPage("p04", "Key features: press coverage"), rugerPage("p05", "Achievements"), rugerPage("p06", "Awards")],
+    [rugerPage("p07", "Love Again Tour"), rugerPage("p08", "7,000,000+ followers"), rugerPage("p09", "900,000,000+ streams")],
+  ],
+};
+
+const naijournal: Project = {
+  slug: "naijournal",
+  service: "design",
+  title: "Naijournal",
+  kicker: "Visual Direction & Content Design",
+  cover: "/work/projects/naijournal/landscape.webp",
+  intro: [
+    "Naijournal is a storytelling platform exploring Nigeria’s history, culture and heritage.",
+    "We developed a nostalgic visual direction inspired by Nigeria’s past, creating a distinctive identity for its flagship content. The work included reusable design templates and illustrations that keep the content visually consistent, with creative production running continuously.",
+  ],
+  facts: [
+    { label: "Client", value: "Naijournal" },
+    { label: "Services", value: "Graphic Design, Illustration" },
+    { label: "Duration", value: "1 Year" },
+  ],
+  gallery: [
+    [nj("landscape", "Illustration: “Mọ́lẹ́ pẹ̀lú change è”, Lagos buses and keke in front of the National Theatre")],
+    [nj("did-you-know", "Did You Know: M.K.O. Abiola"), nj("on-this-day-slide", "On This Day slide"), nj("portrait", "Portrait version of the Lagos illustration")],
+    [nj("on-this-day-1", "On This Day, 1993, mint"), nj("on-this-day-2", "On This Day, 1993, dark green"), nj("on-this-day-3", "On This Day, 1993, cream")],
+    [nj("lost-files", "Lost Files: Nigerian Universities cover"), nj("lost-files-2", "Lost Files slide"), nj("final-cta", "Follow and subscribe slide"), nj("follow", "Follow and subscribe card")],
+  ],
+};
+
 /* ------------------------------------------------------------------ */
 /*  CREATIVE DIRECTION & MARKETING                                     */
 /* ------------------------------------------------------------------ */
@@ -241,7 +298,7 @@ const chanceCampaign: Project = {
   service: "creative-direction",
   title: "Chance by DrawMax",
   kicker: "Creative Marketing & Brand Launch Campaign",
-  cover: "/work/projects/chance/tag-n-win-3.webp",
+  cover: "/work/projects/chance/cover.webp",
   intro: [
     "Chance by DrawMax is a digital sweepstakes platform giving Nigerians access to cash prizes and rewards through online draws. We led a three-month integrated campaign to introduce it to the market, build awareness, drive sign-ups and earn trust.",
   ],
@@ -360,20 +417,29 @@ const xplodeLost: Project = {
   kicker: "Music Release Creative Direction · Xplode",
   cover: "/work/projects/xplode/lost-1.webp",
   intro: [
-    "A visual art direction project for Xplode’s release, LOST & PANIC, centred on building a distinctive visual world that captures the mood, energy and personality of the music.",
-    "Rather than settling on one artwork, we explored several treatments and variations to set a cohesive creative language for the release: bold typography, expressive portraits, warm reds and oranges, dramatic lighting, texture and experimental image treatments. The result feels intense, unconventional and slightly chaotic. We wanted the visuals to feel like an extension of the music, not just promotional graphics.",
+    "A visual art direction project for Xplode’s release, LOST & PANIC, centred on building a distinctive visual world that captures the mood, energy and personality of the music. We wanted the visuals to feel like an extension of the music, not just promotional graphics.",
   ],
   facts: [
     { label: "Client", value: "Xplode" },
     { label: "Project", value: "LOST & PANIC" },
     { label: "Services", value: "Creative Direction, Art Direction, Graphic Design, Typography" },
   ],
+  // LOST, then a pause that explains the variations, then PANIC.
   gallery: [
-    [xplode("lost-1", "LOST cover art"), xplode("panic", "PANIC cover art")],
-    [xplode("lost-2", "LOST, blurred type variation"), xplode("lost-3", "LOST, flame type variation"), xplode("lost-4", "LOST, serif type variation")],
-    [xplode("out-now", "PANIC “out now” artwork"), xplode("panic-2", "PANIC alternate artwork")],
-    [xplode("lost-5", "LOST, centred type variation"), xplode("lost-6", "LOST, small type variation"), xplode("lost-7", "LOST, minimal variation")],
-    [xplode("credits", "Release credits artwork")],
+    [xplode("lost-1", "LOST cover art"), xplode("lost-4", "LOST, serif type variation")],
+    [xplode("lost-2", "LOST, blurred type variation"), xplode("lost-3", "LOST, flame type variation"), xplode("lost-5", "LOST, centred type variation")],
+    [xplode("lost-6", "LOST, small type variation"), xplode("lost-7", "LOST, minimal variation")],
+    [
+      {
+        kind: "text",
+        text: "Rather than settling on one artwork, we explored different creative directions: bold typography, expressive portraits, warm reds and oranges, dramatic lighting, texture and experimental image treatments. Intense, unconventional and slightly chaotic.",
+        alt: "On the variations",
+        w: 16,
+        h: 7,
+      },
+    ],
+    [xplode("panic", "PANIC cover art"), xplode("panic-2", "PANIC alternate artwork")],
+    [xplode("out-now", "PANIC “out now” artwork"), xplode("credits", "Release credits artwork")],
   ],
 };
 
@@ -540,6 +606,9 @@ export const projects: Project[] = [
   kingIsama,
   morichDesign,
   jamzDesign,
+  liyaEpk,
+  rugerEpk,
+  naijournal,
   // Creative direction & marketing
   chanceCampaign,
   aprokoDoctor,

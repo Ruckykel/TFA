@@ -21,8 +21,17 @@ export function ProjectGallery({ rows, title }: { rows: Row[]; title: string }) 
           {row.map((m, i) => (
             <figure
               key={`${m.alt}-${i}`}
-              className="relative m-0 w-full overflow-hidden bg-elevated sm:w-auto sm:[flex:var(--ratio)_1_0%]"
-              style={{ "--ratio": m.w / m.h, aspectRatio: `${m.w} / ${m.h}` } as React.CSSProperties}
+              className={`relative m-0 w-full overflow-hidden bg-elevated sm:w-auto sm:[flex:var(--ratio)_1_0%] ${
+                /* A text panel keeps its shape on wide screens but grows to fit
+                   its words on a phone */
+                m.kind === "text" ? "min-h-[22rem] sm:min-h-0 sm:[aspect-ratio:var(--ratio)]" : ""
+              }`}
+              style={
+                {
+                  "--ratio": m.w / m.h,
+                  ...(m.kind === "text" ? {} : { aspectRatio: `${m.w} / ${m.h}` }),
+                } as React.CSSProperties
+              }
             >
               <Piece media={m} title={title} sizes={sizesFor(row, m)} priority={r === 0} />
             </figure>
@@ -59,8 +68,19 @@ function Piece({
         fill
         sizes={sizes}
         priority={priority}
+        /* Brand decks are full of flat colour and fine type: keep them crisp */
+        quality={90}
         className="object-cover"
       />
+    );
+  }
+  if (media.kind === "text") {
+    return (
+      <div className="absolute inset-0 flex items-center justify-center bg-black px-6 py-10 text-center md:px-16">
+        <p className="font-serif-editorial max-w-3xl text-[clamp(1.4rem,3.2vw,2.75rem)] italic leading-snug text-white">
+          {media.text}
+        </p>
+      </div>
     );
   }
   if (media.kind === "video") return <LoopingVideo media={media} />;
@@ -147,7 +167,7 @@ function YouTubePiece({
     return (
       <iframe
         className="absolute inset-0 h-full w-full"
-        src={`https://www.youtube-nocookie.com/embed/${media.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+        src={`https://www.youtube-nocookie.com/embed/${media.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&cc_load_policy=0`}
         title={`${media.alt} | ${title}`}
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowFullScreen

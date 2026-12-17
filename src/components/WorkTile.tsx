@@ -4,6 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { categoryLabels, youtubeIdFrom, type Work } from "../data/works";
 import { VideoModal } from "./VideoModal";
+import { YouTubePreview, useInView } from "./YouTubePreview";
 
 type Props = {
   work: Work;
@@ -37,12 +38,8 @@ export function WorkTile({
   sizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw",
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [frameRef, inView] = useInView<HTMLDivElement>();
   const [playerOpen, setPlayerOpen] = useState(false);
-  /** Preview has loaded and had a moment to start: safe to show over the still. */
-  const [previewReady, setPreviewReady] = useState(false);
-  const readyTimer = useRef<number | undefined>(undefined);
 
   const ytId = work.src ? null : youtubeIdFrom(work.href);
   /** A video file that opens in the on-site player. */
@@ -50,38 +47,19 @@ export function WorkTile({
   const playable = Boolean(ytId || file);
   const internal = work.href?.startsWith("/") ?? false;
 
+  // A local clip plays only while the tile is on screen.
   useEffect(() => {
-    const el = frameRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting);
-        if (!entry.isIntersecting) {
-          window.clearTimeout(readyTimer.current);
-          setPreviewReady(false);
-        }
-        const video = videoRef.current;
-        if (!video) return;
-        if (entry.isIntersecting) {
-          if (video.preload !== "auto") video.preload = "auto";
-          void video.play().catch(() => {
-            /* autoplay refused — the poster stays put */
-          });
-        } else {
-          video.pause();
-        }
-      },
-      { rootMargin: "100px 0px", threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(readyTimer.current);
-    };
-  }, []);
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView) {
+      if (video.preload !== "auto") video.preload = "auto";
+      void video.play().catch(() => {
+        /* autoplay refused: the still stays put */
+      });
+    } else {
+      video.pause();
+    }
+  }, [inView]);
 
   const media = (
     <div
@@ -90,19 +68,9 @@ export function WorkTile({
         fill ? "h-full w-full" : `w-full ${aspect}`
       }`}
     >
-      {work.src ? (
-        <video
-          ref={videoRef}
-          src={work.src}
-          poster={work.poster ?? undefined}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-        />
-      ) : work.poster ? (
+      {work.poster ? (
+        /* The still always fills the tile, so every tile keeps its shape
+           whatever the clip or player on top of it is doing. */
         <Image
           src={work.poster}
           alt={work.title}
@@ -113,40 +81,31 @@ export function WorkTile({
           sizes={sizes}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
-      ) : (
-        /* No media yet — a considered placeholder rather than a broken frame */
+      ) : !work.src ? (
+        /* No media yet: a considered placeholder rather than a broken frame */
         <div className="flex h-full w-full items-center justify-center border border-border p-4">
           <span className="headline text-center text-lg leading-tight text-muted md:text-xl">
             {work.title}
           </span>
         </div>
-      )}
+      ) : null}
 
-      {/* Muted preview over the thumbnail. Sized to cover the tile whatever
-          its shape (16:9 video into a square or wide cell), and click-through
-          so the tile itself stays the control. */}
-      {ytId && inView && (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`}
-          title=""
+      {work.src && (
+        <video
+          ref={videoRef}
+          src={work.src}
+          muted
+          loop
+          playsInline
+          preload="none"
           aria-hidden="true"
-          tabIndex={-1}
-          allow="autoplay; encrypted-media"
-          /* The still stays visible while YouTube buffers and shows its title
-             overlay; the video fades in once it has had time to start. */
-          onLoad={() => {
-            window.clearTimeout(readyTimer.current);
-            readyTimer.current = window.setTimeout(() => setPreviewReady(true), 2500);
-          }}
-          className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-700 ${
-            previewReady ? "opacity-100" : "opacity-0"
-          }`}
-          style={{
-            width: "max(100cqw, 177.78cqh)",
-            height: "max(100cqh, 56.25cqw)",
-          }}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
       )}
+
+      {/* Muted preview over the still, click-through so the tile itself
+          stays the control */}
+      {ytId && <YouTubePreview id={ytId} active={inView} />}
 
       {/* Label reveals on hover, keeping the wall clean at rest */}
       {(work.poster || work.src) && (

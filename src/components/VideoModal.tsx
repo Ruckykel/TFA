@@ -73,7 +73,7 @@ export function VideoModal({
         ) : (
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0&modestbranding=1&cc_load_policy=0`}
             title={`${title} | TFA Studios`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen

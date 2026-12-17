@@ -73,19 +73,7 @@ const serviceCategory = {
 } as const;
 
 export const works: Work[] = [
-  // ---- VIDEOS ----
-  video("Aproko Nation Fiesta Promotion", "https://youtu.be/LP-lylVHvVE", "aproko-nation-fiesta"),
-  video("Solar United Neighbours", null, "solar-united-neighbours", {
-    // A short silent cut loops in the tile; pressing it plays the film with sound.
-    src: "/work/video/solar-united-neighbours-preview.mp4",
-    play: { file: "/work/video/solar-united-neighbours.mp4" },
-  }),
-  video("HerVest", "https://youtu.be/N7PnGSc_bmA", "hervest"),
-  video("ISO", "https://youtu.be/6_wvRUfE-XE", "iso"),
-  video("Greatest Gbogbo", "https://youtu.be/FlHNc0kBOOU", "greatest-gbogbo"),
-  video("NFL", "https://youtu.be/usu5wiLhaxw", "nfl"),
-  video("Yashud", "https://youtu.be/Oa-Eg2ZUuas", "yashud"),
-  video("I Never Left", "https://youtu.be/F_bjv0vWOwc", "i-never-left"),
+  // ---- VIDEOS, in order of importance ----
   {
     title: "Mara Mania",
     category: "film",
@@ -103,19 +91,31 @@ export const works: Work[] = [
     src: null,
   },
   {
-    title: "Sounds of Nollywood",
-    category: "film",
-    blurb: "A documentary spotlighting the sonic storytellers shaping the identity of Nollywood cinema.",
-    href: "https://youtu.be/CDJulHBPYxE",
-    poster: yt("CDJulHBPYxE"),
-    src: null,
-  },
-  {
     title: "DelYork",
     category: "film",
     blurb: "A campaign highlighting the experiences, growth, and aspirations of Del-York Creative Academy participants.",
     href: "https://youtu.be/2q6PZJUGeKc",
     poster: yt("2q6PZJUGeKc"),
+    src: null,
+  },
+  video("Yashud", "https://youtu.be/Oa-Eg2ZUuas", "yashud"),
+  video("NFL", "https://youtu.be/usu5wiLhaxw", "nfl"),
+  video("Aproko Nation Fiesta", "https://youtu.be/LP-lylVHvVE", "aproko-nation-fiesta"),
+  video("Solar United Neighbours", null, "solar-united-neighbours", {
+    // A short silent cut loops in the tile; pressing it plays the film with sound.
+    src: "/work/video/solar-united-neighbours-preview.mp4",
+    play: { file: "/work/video/solar-united-neighbours.mp4" },
+  }),
+  video("HerVest", "https://youtu.be/N7PnGSc_bmA", "hervest"),
+  video("ISO", "https://youtu.be/6_wvRUfE-XE", "iso"),
+  video("Greatest Gbogbo", "https://youtu.be/FlHNc0kBOOU", "greatest-gbogbo"),
+  video("I Never Left", "https://youtu.be/F_bjv0vWOwc", "i-never-left"),
+  {
+    title: "Sounds of Nollywood",
+    category: "film",
+    blurb: "A documentary spotlighting the sonic storytellers shaping the identity of Nollywood cinema.",
+    href: "https://youtu.be/CDJulHBPYxE",
+    poster: yt("CDJulHBPYxE"),
     src: null,
   },
 
@@ -139,8 +139,11 @@ export const works: Work[] = [
   ),
 ];
 
-/** Videos with a still, for the wide cells of the homepage grid. */
-export const recentWorks: Work[] = works.filter((w) => w.category === "film" && w.poster !== null);
+/** The films in the wide cells of the homepage grid, in this order. */
+const homepageFilms = ["Mara Mania", "Google", "DelYork", "Yashud"];
+export const recentWorks: Work[] = homepageFilms
+  .map((title) => works.find((w) => w.category === "film" && w.title === title))
+  .filter((w): w is Work => w !== undefined);
 
 export const worksByCategory = (category: Category) =>
   works.filter((w) => w.category === category);
@@ -155,7 +158,7 @@ export const studioStills: Work[] = [
   { title: "Jamz", category: "photography", href: "/work/photography/jamz", poster: "/work/photography/jamz/jamz-dsc07355.webp", src: null },
   { title: "HerVest Value Up 2025", category: "photography", href: "/work/photography/hervest-value-up-2025", poster: "/work/photography/hervest/dsc02575.webp", src: null },
   { title: "Morich", category: "photography", href: "/work/photography/morich", poster: "/work/photography/morich/img-7989.webp", src: null },
-  { title: "Jamz", category: "photography", href: "/work/photography/jamz", poster: "/work/photography/jamz/jamz-dsc07645.webp", src: null },
+  { title: "HerVest Value Up 2025", category: "photography", href: "/work/photography/hervest-value-up-2025", poster: "/work/photography/hervest/dsc03400.webp", src: null },
 ];
 
 /** The video id from a YouTube link (youtu.be/ID, watch?v=ID, shorts/ID, embed/ID), else null. */

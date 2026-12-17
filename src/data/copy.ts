@@ -137,8 +137,8 @@ export const about = {
       "Founded in 2022, we bring together the best minds across film, photography, design, and creative strategy to build brands, tell stories, and create work that resonates deeply with people.",
     ],
     image: {
-      src: "/studio/about-team.jpg",
-      alt: "TFA Studios crew filming a scene in a bookshop",
+      src: "/work/covers/about.webp",
+      alt: "A TFA Studios camera operator filming at an event",
     },
   },
   story: {

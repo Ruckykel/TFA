@@ -45,3 +45,4 @@ next-env.d.ts
 
 # client originals for the new work (web copies live in public/work)
 /public/Newchanges/
+/public/Naijournal-*/
