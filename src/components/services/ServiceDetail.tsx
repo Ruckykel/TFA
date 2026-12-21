@@ -73,24 +73,15 @@ export function ServiceDetail({ slug }: { slug: ServiceSlug }) {
               className="object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/0" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/0" />
           <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
             <p className="text-xs uppercase tracking-[0.3em] text-accent">
               {service.title}
             </p>
-            <h1 className="headline rise-in mt-4 max-w-4xl text-[clamp(2rem,5vw,4.5rem)] font-medium text-white">
+            <h1 className="headline rise-in mt-4 max-w-4xl text-[clamp(1.75rem,4vw,3.5rem)] font-medium text-white">
               {service.headline}
             </h1>
           </div>
-        </div>
-      </section>
-
-      {/* One line — the cover carries the rest */}
-      <section className="py-8 md:py-10">
-        <div className="container-wide">
-          <p className="max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            {service.intro}
-          </p>
         </div>
       </section>
 

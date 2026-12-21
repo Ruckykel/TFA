@@ -98,7 +98,7 @@ export const works: Work[] = [
     poster: yt("2q6PZJUGeKc"),
     src: null,
   },
-  video("Yashud", "https://youtu.be/Oa-Eg2ZUuas", "yashud"),
+  video("Yahshud", "https://youtu.be/Oa-Eg2ZUuas", "yashud"),
   video("NFL", "https://youtu.be/usu5wiLhaxw", "nfl"),
   video("Aproko Nation Fiesta", "https://youtu.be/LP-lylVHvVE", "aproko-nation-fiesta"),
   video("Solar United Neighbours", null, "solar-united-neighbours", {
@@ -140,7 +140,7 @@ export const works: Work[] = [
 ];
 
 /** The films in the wide cells of the homepage grid, in this order. */
-const homepageFilms = ["Mara Mania", "Google", "DelYork", "Yashud"];
+const homepageFilms = ["Mara Mania", "Google", "DelYork", "Yahshud"];
 export const recentWorks: Work[] = homepageFilms
   .map((title) => works.find((w) => w.category === "film" && w.title === title))
   .filter((w): w is Work => w !== undefined);

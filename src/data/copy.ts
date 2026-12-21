@@ -57,7 +57,7 @@ export const home = {
       "We're a mix of filmmakers, photographers, designers, and creative thinkers, working across culture, brands, and people to turn ideas into things worth seeing, sharing, and feeling.",
     ],
     cta: { label: "Come See Who We Are", href: "/about" },
-    image: { src: "/studio/crew-duo.jpg", alt: "Two TFA Studios crew members smiling beside a cinema camera on set" },
+    image: { src: "/work/covers/about.webp", alt: "A TFA Studios camera operator filming at an event" },
   },
 
   services: {
@@ -137,8 +137,8 @@ export const about = {
       "Founded in 2022, we bring together the best minds across film, photography, design, and creative strategy to build brands, tell stories, and create work that resonates deeply with people.",
     ],
     image: {
-      src: "/work/covers/about.webp",
-      alt: "A TFA Studios camera operator filming at an event",
+      src: "/work/covers/about-bookstore.webp",
+      alt: "TFA Studios crew filming a scene in a bookstore café",
     },
   },
   story: {
@@ -202,14 +202,10 @@ export const footer = {
   studio: [
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
-    { label: "Careers", href: "/contact" },
   ],
   social: [
-    { label: "Instagram", href: "#" },
-    { label: "YouTube", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "TikTok", href: "#" },
-    { label: "X", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/tfastudios_" },
+    { label: "YouTube", href: "https://youtube.com/@theferanmiabiola" },
   ],
 };
 
@@ -294,7 +290,7 @@ export const serviceDetails: ServiceDetail[] = [
     categories: ["film", "shorts"],
     image: { src: "/studio/interview-setup.jpg", alt: "Interview set lit and framed in the studio" },
     title: "Film & Video Production",
-    headline: "From the First Word of a Script to the Final Colour Grade.",
+    headline: "Scripted, shot, and edited end-to-end. We build work that earns attention and holds it.",
     intro:
       "Scripted, shot, and edited end-to-end. We build work that earns attention and holds it.",
   },
@@ -303,16 +299,16 @@ export const serviceDetails: ServiceDetail[] = [
     categories: ["photography"],
     image: { src: "/work/covers/photography.webp", alt: "Two guests sharing a moment at HerVest Value Up 2025" },
     title: "Photography",
-    headline: "Still Images That Carry Weight.",
+    headline: "Photography that elevates how your brand is seen. Every frame considered, every shot intentional.",
     intro:
       "Photography that elevates how your brand is seen. Every frame considered, every shot intentional.",
   },
   {
     slug: "design",
     categories: ["design"],
-    image: { src: "/work/covers/design.webp", alt: "Chance by DrawMax flyer: ₦100K for one lucky winner", portrait: true },
+    image: { src: "/work/projects/chance/cover.webp", alt: "Chance by DrawMax campaign artwork" },
     title: "Design",
-    headline: "Visual Language That Gives Your Brand a Face Worth Remembering.",
+    headline: "Visual identities and creative assets built to be remembered, with systems that hold together everywhere your brand shows up.",
     intro:
       "Visual identities and creative assets built to be remembered, with systems that hold together everywhere your brand shows up.",
   },
@@ -321,7 +317,7 @@ export const serviceDetails: ServiceDetail[] = [
     categories: ["strategy"],
     image: { src: "/studio/on-set-red-room.jpg", alt: "Directing a scene on a warmly lit set" },
     title: "Creative Direction & Marketing",
-    headline: "We Shape How Your Story Reaches the World.",
+    headline: "Strategy and execution for campaigns that connect, from concept to campaign, and we make sure it lands.",
     intro:
       "Strategy and execution for campaigns that connect, from concept to campaign, and we make sure it lands.",
   },

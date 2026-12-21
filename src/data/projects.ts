@@ -102,6 +102,10 @@ const sama = p("projects/sama");
 const morichArt = p("projects/morich");
 const jamzArt = p("projects/jamz");
 
+/** The two campaign shorts the client sent, on YouTube. */
+const chanceShort1: Media = { kind: "youtube", id: "Ct9faLNNZa8", alt: "Chance by DrawMax vox pop short", w: 9, h: 16, poster: "/work/thumbs/chance-short-1.webp" };
+const chanceShort2: Media = { kind: "youtube", id: "B7Pn4WuAvdY", alt: "Chance by DrawMax animated dice short", w: 9, h: 16, poster: "/work/thumbs/chance-short-2.webp" };
+
 const chanceDesign: Project = {
   slug: "chance-by-drawmax",
   service: "design",
@@ -126,8 +130,8 @@ const chanceDesign: Project = {
       chanceImg("phone", "Waitlist sign-up flyer showing the Chance app on a phone"),
     ],
     [chanceImg("newspaper", "Newspaper-style print ad: “Luck just got a new address”")],
+    [chanceShort2, chanceImg("countdown-2", "Countdown flyer: one day to launch"), chanceShort1],
     [
-      chanceImg("countdown-2", "Countdown flyer: one day to launch"),
       chanceImg("blue-winner", "Winner announcement flyer"),
       img("/work/covers/design.webp", "₦100K giveaway flyer for one lucky winner"),
     ],
@@ -354,6 +358,7 @@ const chanceCampaign: Project = {
     "Production Oversight",
   ],
   gallery: [
+    [chanceShort1, chanceImg("blue-winner", "Winner announcement flyer"), chanceShort2],
     [
       chanceImg("phone", "Waitlist sign-up flyer showing the Chance app on a phone"),
       chanceImg("countdown-2", "Countdown flyer: one day to launch"),
@@ -362,7 +367,6 @@ const chanceCampaign: Project = {
     [chanceImg("newspaper", "Newspaper-style print ad: “Luck just got a new address”")],
     [
       chanceImg("tag-n-win-3", "Tag & Win campaign flyer"),
-      chanceImg("blue-winner", "Winner announcement flyer"),
       img("/work/covers/design.webp", "₦100K giveaway flyer"),
     ],
   ],
